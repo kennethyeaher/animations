@@ -2,27 +2,62 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Animation starter</title>
-  <style>
-    #container { position: relative; width: 400px; height: 400px; background: yellow; }
-    #animate { position: absolute; width: 50px; height: 50px; background: red; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ricochet is a frame-by-frame animation experiment for Homework 12.">
+  <title>Ricochet | Homework 12</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <button type="button" onclick="myMove()">Click Me</button>
-  <div id="container"><div id="animate"></div></div>
-  <script>
-    let timer;
-    function myMove() {
-      const box = document.getElementById('animate');
-      let position = 0;
-      clearInterval(timer);
-      timer = setInterval(() => {
-        position += 1;
-        box.style.top = box.style.left = position + 'px';
-        if (position === 350) clearInterval(timer);
-      }, 5);
-    }
-  </script>
+  <div class="shell">
+    <header class="masthead">
+      <span>Ricochet</span>
+      <span>Homework 12</span>
+    </header>
+
+    <main>
+      <div class="intro">
+        <h1>Ricochet</h1>
+        <p>A small experiment in motion.</p>
+      </div>
+
+      <div class="experiment">
+        <figure>
+          <div id="container" class="playfield">
+            <p id="status" class="status" role="status">Ready</p>
+            <span class="center-mark" aria-hidden="true"></span>
+            <span id="animate" class="ball" aria-hidden="true"></span>
+          </div>
+          <figcaption>The ball reverses direction each time it hits a wall.</figcaption>
+        </figure>
+
+        <section class="controls" aria-labelledby="controls-title">
+          <h2 id="controls-title">Controls</h2>
+
+          <div class="playback">
+            <button id="start" class="primary" type="button">Start</button>
+            <button id="pause" type="button" aria-disabled="true">Pause</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+
+          <div class="speed">
+            <div class="readout">
+              <label for="speed">Speed</label>
+              <output id="speed-value" for="speed" aria-live="off">1.00×</output>
+            </div>
+            <input id="speed" type="range" min="0.25" max="2" step="0.25" value="1">
+            <div class="readout range-labels" aria-hidden="true"><span>0.25×</span><span>2.00×</span></div>
+          </div>
+
+          <dl class="readout tally">
+            <dt>Wall hits</dt>
+            <dd id="wall-hits">00</dd>
+          </dl>
+        </section>
+      </div>
+
+      <noscript><p>Enable JavaScript to run the animation.</p></noscript>
+    </main>
+  </div>
 </body>
 </html>
