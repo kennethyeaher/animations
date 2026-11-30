@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Animation starter</title>
+  <style>
+    #container { position: relative; width: 400px; height: 400px; background: yellow; }
+    #animate { position: absolute; width: 50px; height: 50px; background: red; }
+  </style>
+</head>
+<body>
+  <button type="button" onclick="myMove()">Click Me</button>
+  <div id="container"><div id="animate"></div></div>
+  <script>
+    let timer;
+    function myMove() {
+      const box = document.getElementById('animate');
+      let position = 0;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        position += 1;
+        box.style.top = box.style.left = position + 'px';
+        if (position === 350) clearInterval(timer);
+      }, 5);
+    }
+  </script>
+</body>
+</html>
