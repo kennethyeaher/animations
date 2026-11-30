@@ -93,10 +93,9 @@ h1 {
   width: 52px;
   height: 52px;
   transform: translate(-50%, -50%);
-  border: 1px solid #486456;
-  border-radius: 50%;
   background: linear-gradient(#6c8c77, #6c8c77) center / 14px 1px no-repeat,
-    linear-gradient(#6c8c77, #6c8c77) center / 1px 14px no-repeat;
+    linear-gradient(#6c8c77, #6c8c77) center / 1px 14px no-repeat,
+    url("assets/center-circle.svg") center no-repeat;
 }
 
 .status {
@@ -117,7 +116,13 @@ h1 {
   height: 26px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 18px 2px rgb(206 243 125 / 38%);
+}
+
+.ball::after {
+  position: absolute;
+  inset: -20px;
+  background: url("assets/ball.svg") center no-repeat;
+  content: "";
 }
 
 figcaption {
@@ -214,11 +219,12 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ball { box-shadow: none; }
+  .ball::after { display: none; }
 }
 
 @media (forced-colors: active) {
   input[type="range"] { appearance: auto; }
   .ball { forced-color-adjust: none; background: CanvasText; }
+  .ball::after { display: none; }
   .playfield { border: 1px solid CanvasText; }
 }
