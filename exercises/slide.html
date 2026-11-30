@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CSS Animations Challenge</title>
+  <style>
+    div {
+      width: 100px;
+      height: 100px;
+      color: white;
+      text-align: center;
+      line-height: 100px;
+      position: relative;
+      animation: slide 2s infinite;
+    }
+
+    @keyframes slide {
+      0% {
+        background-color: red;
+        left: 0px;
+      }
+      100% {
+        background-color: blue;
+        left: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div>Slide!</div>
+</body>
+</html>
