@@ -27,9 +27,14 @@
           <div id="container" class="playfield">
             <p id="status" class="status" role="status">Ready</p>
             <span class="center-mark" aria-hidden="true"></span>
+            <canvas id="path" class="path" aria-hidden="true" hidden></canvas>
             <span id="animate" class="ball" aria-hidden="true"></span>
           </div>
-          <figcaption>The ball reverses direction each time it hits a wall.</figcaption>
+          <div class="inspection" role="group" aria-label="Inspect motion">
+            <label class="path-control"><input type="checkbox" id="show-path"> Show path</label>
+            <button id="step" type="button">Step 1 frame</button>
+          </div>
+          <figcaption>Each wall reverses one axis of motion.</figcaption>
         </figure>
 
         <section class="controls" aria-labelledby="controls-title">

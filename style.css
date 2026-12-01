@@ -109,6 +109,15 @@ h1 {
   text-transform: uppercase;
 }
 
+.path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #c1dd9d;
+  pointer-events: none;
+}
+
 .ball {
   position: absolute;
   inset: 0 auto auto 0;
@@ -125,11 +134,47 @@ h1 {
   content: "";
 }
 
+figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+figure .playfield { grid-column: 1 / -1; }
+
 figcaption {
-  margin-top: 12px;
+  grid-column: 1;
+  grid-row: 2;
   font-size: 0.8125rem;
   line-height: 1.4;
 }
+
+.inspection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.path-control {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.path-control input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.inspection button { padding-inline: 12px; }
 
 .controls {
   display: grid;
@@ -216,6 +261,7 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; bo
   .intro p { font-size: 1.0625rem; }
   .experiment { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .playfield { height: 276px; }
+  figure { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
