@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <strong>A JavaScript animation you can start, pause, and adjust.</strong><br>
-  Follow the ball across the grid and see what happens when it reaches a wall.
+  <strong>An interactive study of motion, timing, and wall collisions.</strong><br>
+  Trace a bounce at full speed or inspect it one frame at a time.
 </p>
 
 <p align="center">
@@ -26,14 +26,16 @@
 
 ## The interaction
 
-Ricochet builds on the W3Schools DOM animation example. Select **Start** and watch the ball pick up wall hits. Change **Speed** while it moves, then pause it to inspect its position. **Start** continues from that spot. **Reset** restores the starting position, direction, speed, and hit count.
+Ricochet turns a W3Schools DOM animation into a small motion playground. The ball keeps bouncing while you change its speed, and its path gives you a way to see exactly where each bounce happened.
 
-<img src="docs/assets/preview-1440.png" alt="Ricochet desktop layout with a green grid, a ball at its starting position, and a separate control panel." width="100%">
+**Try it in 20 seconds.** Turn on **Show path**, set **Speed** to **2×**, and select **Start**. After a few wall hits, select **Pause**, then **Step 1 frame**. Each press advances 1/60 of a second at the selected speed. **Start** continues from that position, and **Reset** restores the launch and clears the path.
+
+<img src="docs/assets/preview-1440.png" alt="Ricochet paused at 2× speed after five wall hits. A dashed path connects five contact markers on the grid, and Step 1 frame sits below the field." width="100%">
 
 <details>
 <summary><strong>See the mobile layout</strong></summary>
 <br>
-<p align="center"><img src="docs/assets/preview-375.png" alt="Ricochet mobile layout with the same playfield and the controls stacked below it." width="320"></p>
+<p align="center"><img src="docs/assets/preview-375.png" alt="The paused Ricochet demo on mobile, with path and step controls directly below the playfield and playback controls stacked beneath." width="320"></p>
 </details>
 
 ## Class requirements
@@ -56,7 +58,7 @@ W3Schools accepted the two-second `slide` animation and marked all five checks c
 | --- | --- |
 | Replace the timer | `start()` requests the first frame and `animate(timestamp)` requests the next one |
 | Change the movement pattern | Independent horizontal and vertical velocities carry the ball along a continuing zigzag |
-| Add boundary behavior | `moveAxis()` reflects overshoot using the available space after subtracting the ball's size |
+| Add boundary behavior | `advance()` finds the time to each wall, reflects the corresponding velocity, then uses the remaining time |
 | Start, Pause, and Reset | Playback handlers manage one frame request and restore the starting state |
 | Add a user control | The speed slider multiplies travel distance from 0.25× to 2× |
 | Reflection | [Implementation and frame timing](#reflection) |
@@ -65,13 +67,18 @@ W3Schools accepted the two-second `slide` animation and marked all five checks c
 
 ## Reflection
 
-The original W3Schools example moved a square one pixel at a time along a diagonal and stopped at the bottom-right corner. I gave the ball separate horizontal and vertical velocities so it keeps moving through the playfield. When it crosses a wall, I reflect the extra distance back inside the field and reverse the velocity on that axis. A hit on a side wall changes the horizontal direction, and a hit on the top or bottom changes the vertical direction. Start schedules the first frame, Pause cancels the pending frame, and Reset restores the original launch state. The speed slider changes how far the ball travels each frame, so I can slow down a bounce and see the direction change.
+The original W3Schools example moved a square one pixel at a time along a diagonal and stopped at the bottom-right corner. I gave the ball separate horizontal and vertical velocities so it keeps moving through the playfield. I calculate how much time it takes to reach the next wall, reverse the velocity on that axis at contact, and use any time left in the frame to continue moving. A hit on a side wall changes the horizontal direction, and a hit on the top or bottom changes the vertical direction. Start schedules the first frame, Pause cancels the pending frame, and Reset restores the original launch state. The speed slider changes how far the ball travels each frame, so I can slow down a bounce and see the direction change.
 
 `requestAnimationFrame()` schedules work before the browser's next paint. With `setInterval()`, callbacks run on a timer whose timing can drift from when the browser actually draws. I use the difference between frame timestamps to calculate how far the ball should move, which keeps the speed tied to elapsed time across refresh rates. Browsers usually suspend frame callbacks in background tabs, so I clear the previous timestamp when visibility changes and cap the frame delta to keep a long delay from turning into a jump. [Mozilla Hacks reading](https://hacks.mozilla.org/2011/08/animating-with-javascript-from-setinterval-to-requestanimationframe/)
 
 ## Design decisions
 
-The grid gives the ball's motion a fixed reference. The wall-hit counter gives each collision a visible result, and the Ready, Playing, and Paused labels make the playback state clear. The desktop controls sit beside the field. On mobile, they stack below it in the same reading order. The animation starts when requested, and the reduced-motion setting removes the glow.
+| Decision | What it makes visible | Where to look |
+| --- | --- | --- |
+| Draw the path through wall contacts | The dashed line shows the route, and a dot marks each exact point of contact | `advance()` records contact coordinates. `drawPath()` joins the recorded points to the ball |
+| Share one clock between playback and inspection | A paused frame advances predictably with each press of **Step 1 frame** | The frame callback and Step both call `advance()`. The step uses a fixed 1/60-second interval |
+| Keep the trace legible as the field changes size | A recorded hit stays on its wall when the layout switches between desktop and mobile | The last 16 path points are stored relative to the available travel area. A resize redraws the canvas at the screen’s pixel density |
+| Give motion an explicit start | The launch begins with **Start** or **Step 1 frame**. Ready, Playing, and Paused are announced as status changes | Native keyboard controls, a status region, and reduced-motion CSS that removes the glow |
 
 [Editable desktop and mobile Figma frames](https://www.figma.com/design/5SXtwOqHWtM0vmBnUTBrDV?node-id=1-4)
 
@@ -98,6 +105,10 @@ With Chrome already installed, run `BROWSER_CHANNEL=chrome npm test` after `npm 
 | Boundary behavior | Reversal on each axis, visible hit count, and sampled positions within the field |
 | Speed control | The keyboard slider changes the readout and doubles travel distance at 2× |
 | Responsive layout | A paused ball stays in the field after resizing to 320 px |
+| Single frame | Space advances one step while paused. The control is inactive during playback |
+| Timing consistency | 25 Hz and 100 Hz frame sequences produce equivalent positions and contact points over the same elapsed time |
+| Corner collision | A simultaneous hit reverses both velocities, counts both walls, and records one point |
+| Path lifecycle | The path shows earlier contacts on demand, stays visible across resize, limits retained points, and clears on Reset |
 
 The desktop and mobile previews are browser captures at 1440 px and 375 px. The local checks ran in Chrome. The browser workflow runs the regression suite in Chromium on pushes and pull requests.
 
@@ -107,7 +118,7 @@ The desktop and mobile previews are browser captures at 1440 px and 375 px. The 
 animations/
 ├── index.html                 # demo and controls
 ├── style.css                  # responsive layout and visual states
-├── script.js                  # frame loop, collisions, and playback
+├── script.js                  # frame loop, wall contacts, and inspection
 ├── assets/                    # Figma playfield artwork
 ├── exercises/slide.html       # Exercise 1 solution
 ├── docs/assets/               # banner, demo previews, and acceptance screenshot
