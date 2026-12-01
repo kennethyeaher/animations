@@ -72,6 +72,12 @@ function drawPath() {
 
   const { x: width, y: height } = bounds;
   pathContext.clearRect(0, 0, pathWidth, pathHeight);
+
+  // A launch point alone is an empty path. Some browsers rasterize a zero-length dash.
+  const first = pathPoints[0];
+  if (pathPoints.length === 1
+    && Math.hypot(first.x * width - motion.x, first.y * height - motion.y) < 0.01) return;
+
   pathContext.beginPath();
   for (const [index, point] of pathPoints.entries()) {
     const x = point.x * width + ballRadius;
