@@ -75,9 +75,9 @@ The original W3Schools example moved a square one pixel at a time along a diagon
 
 | Decision | What it makes visible | Where to look |
 | --- | --- | --- |
-| Draw the path through wall contacts | The dashed line shows the route, and a dot marks each exact point of contact | `advance()` records contact coordinates. `drawPath()` joins the recorded points to the ball |
+| Draw the path through wall contacts | The dashed line shows the route, and a dot marks the ball’s center at each wall contact | `advance()` records contact coordinates. `drawPath()` joins the recorded points to the ball |
 | Share one clock between playback and inspection | A paused frame advances predictably with each press of **Step 1 frame** | The frame callback and Step both call `advance()`. The step uses a fixed 1/60-second interval |
-| Keep the trace legible as the field changes size | A recorded hit stays on its wall when the layout switches between desktop and mobile | The last 16 path points are stored relative to the available travel area. A resize redraws the canvas at the screen’s pixel density |
+| Keep the trace legible as the field changes size | A recorded bounce stays aligned with the same wall when the layout switches between desktop and mobile | The last 16 path points are stored relative to the available travel area. A resize redraws the canvas at the screen’s pixel density |
 | Give motion an explicit start | The launch begins with **Start** or **Step 1 frame**. Ready, Playing, and Paused are announced as status changes | Native keyboard controls, a status region, and reduced-motion CSS that removes the glow |
 
 [Editable desktop and mobile Figma frames](https://www.figma.com/design/5SXtwOqHWtM0vmBnUTBrDV?node-id=1-4)
